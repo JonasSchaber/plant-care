@@ -383,7 +383,7 @@ describe("Push-Erinnerung", () => {
     await ctx.app.push.tick(new Date("2026-06-15T09:00:00Z"));
     const list = (await A.get("/push/subscriptions")).body;
     expect(list).toHaveLength(1);
-    expect(list[0].lastError).toMatch(/500/);
+    expect(list[0].lastError).toMatch(/500 push.example.com: {"reason":"Test500"}/);
   });
 
   it("Test-Push an das eigene Gerät", async () => {

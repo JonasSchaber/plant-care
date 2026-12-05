@@ -111,7 +111,16 @@ export class PushService {
       } catch (err) {
         failed++;
         const status = (err as { statusCode?: number }).statusCode;
-        const message = `${status ?? ""} ${(err as Error).message}`.trim().slice(0, 300);
+        // Der Push-Dienst nennt den Grund im Antworttext (z. B. Apple: {"reason":"BadJwtToken"}).
+        const body = String((err as { body?: unknown }).body ?? "").trim();
+        const host = (() => {
+          try {
+            return new URL(s.endpoint).host;
+          } catch {
+            return "?";
+          }
+        })();
+        const message = `${status ?? ""} ${host}: ${body || (err as Error).message}`.trim().slice(0, 300);
         if (status === 404 || status === 410) {
           this.unsubscribe(s.id);
           this.log.info({ subscription: s.id, status }, "Push-Abo abgelaufen, entfernt");

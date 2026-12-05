@@ -36,7 +36,7 @@ export async function createTestApp(start = "2026-06-15T08:00:00Z"): Promise<Tes
   const pushStatus = new Map<string, number>();
   const sender: PushSender = async (sub, payload) => {
     const status = pushStatus.get(sub.endpoint) ?? 201;
-    if (status >= 400) throw Object.assign(new Error(`HTTP ${status}`), { statusCode: status });
+    if (status >= 400) throw Object.assign(new Error(`HTTP ${status}`), { statusCode: status, body: `{"reason":"Test${status}"}` });
     sent.push({ endpoint: sub.endpoint, payload: JSON.parse(payload) });
     return { statusCode: status };
   };
