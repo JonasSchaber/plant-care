@@ -27,8 +27,9 @@ describe("Web Push (echte Kryptografie)", () => {
     expect(req.endpoint).toBe(sub.endpoint);
     expect(req.headers["Content-Encoding"]).toBe("aes128gcm");
     expect(req.headers.TTL).toBe(43200);
-    expect(req.headers.Urgency).toBe("normal");
-    expect(req.headers.Topic).toBe("daily");
+    // Apple lehnt den Topic-Header ab (400 BadWebPushTopic), daher darf er fehlen
+    expect(req.headers.Topic).toBeUndefined();
+    expect(req.headers.Urgency).toBeUndefined();
 
     // Inhalt wie auf dem Gerät entschlüsseln
     const plain = ece.decrypt(req.body as Buffer, { version: "aes128gcm", privateKey: device, authSecret });

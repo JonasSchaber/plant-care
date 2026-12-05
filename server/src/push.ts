@@ -46,12 +46,15 @@ export type PushSender = (
   payload: string,
 ) => Promise<{ statusCode: number }>;
 
+/**
+ * Bewusst ohne "Topic"- und "Urgency"-Header: Apple (web.push.apple.com)
+ * lehnt "Topic" mit 400 BadWebPushTopic ab; "normal" ist ohnehin Standard.
+ * Mehrere Nachrichten fasst das Handy über das "tag" im Service Worker zusammen.
+ */
 export function pushOptions(keys: VapidKeys, subject: string) {
   return {
     vapidDetails: { subject, publicKey: keys.publicKey, privateKey: keys.privateKey },
     TTL: 12 * 3600,
-    urgency: "normal" as const,
-    topic: "daily",
   };
 }
 
