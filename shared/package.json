@@ -1,0 +1,8 @@
+{
+  "name": "@plant-care/shared",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": { ".": "./src/index.ts", "./species.json": "./data/species.json" }
+}
