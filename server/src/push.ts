@@ -24,6 +24,8 @@ export interface PushPayload {
   body: string;
   url: string;
   tag: string;
+  /** Zahl für das App-Symbol (Badge), sofern unterstützt. */
+  count?: number;
 }
 
 export interface SubscriptionRow {
@@ -139,7 +141,7 @@ export class PushService {
     const title =
       open.length === 1 ? "1 Pflanze braucht dich heute" : `${open.length} Aufgaben für deine Pflanzen`;
     const overdue = t.counts.overdue > 0 ? ` (${t.counts.overdue} überfällig)` : "";
-    return { title, body: `${parts.join(" · ")}${overdue}\n${shown}`, url: "/", tag: "daily" };
+    return { title, body: `${parts.join(" · ")}${overdue}\n${shown}`, url: "/", tag: "daily", count: open.length };
   }
 
   /**
