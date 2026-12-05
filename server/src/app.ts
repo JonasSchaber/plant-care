@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
+import Fastify, { LogController, type FastifyReply, type FastifyRequest } from "fastify";
 import cookie from "@fastify/cookie";
 import multipart from "@fastify/multipart";
 import fastifyStatic from "@fastify/static";
@@ -57,6 +57,8 @@ export async function buildApp(deps: AppDeps) {
     logger: config.logLevel === "silent" ? false : { level: config.logLevel },
     trustProxy: config.trustProxy,
     bodyLimit: 1024 * 1024,
+    // Nicht jede Anfrage protokollieren (Healthcheck alle 30 s); Fehler siehe unten.
+    logController: new LogController({ disableRequestLogging: config.logLevel !== "debug" }),
   }).withTypeProvider<ZodTypeProvider>();
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
@@ -116,6 +118,10 @@ export async function buildApp(deps: AppDeps) {
       reply.header("Cache-Control", "no-store");
     }
     return payload;
+  });
+
+  app.addHook("onResponse", async (req, reply) => {
+    if (reply.statusCode >= 500) req.log.error({ url: req.url, status: reply.statusCode }, "Serverfehler");
   });
 
   // ---------- Fehler ----------

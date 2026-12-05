@@ -415,6 +415,7 @@ describe("Backup und Wiederherstellung", () => {
     const files = listBackups(backupDir);
     expect(files).toHaveLength(3);
     expect(files[2]).toBe("plant-care-2026-06-15_0333.tar.gz");
+    expect(fs.statSync(path.join(backupDir, files[2]!)).mode & 0o777).toBe(0o600);
 
     const restoreDir = path.join(ctx.dir, "restored");
     fs.mkdirSync(restoreDir);

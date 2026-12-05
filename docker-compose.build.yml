@@ -1,0 +1,7 @@
+# Nur nötig, wenn das Image auf dem NAS selbst gebaut werden soll
+# (statt es von ghcr.io zu laden). Aufruf im Repository-Ordner:
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+services:
+  app:
+    image: plant-care:local
+    build: .

@@ -28,8 +28,8 @@ switch (cmd) {
       process.exit(1);
     }
     const hash = hashPassword(pw);
-    console.log("\nIn die .env eintragen (die $-Zeichen sind durch $$ maskiert):\n");
-    console.log(`APP_PASSWORD_HASH=${hash.replaceAll("$", "$$$$")}`);
+    console.log("\nDiese Zeile in die .env eintragen (mit den einfachen Anführungszeichen):\n");
+    console.log(`APP_PASSWORD_HASH='${hash}'`);
     break;
   }
   case "backup": {

@@ -41,6 +41,7 @@ export async function createBackup(opts: {
       },
       entries,
     );
+    fs.chmodSync(tmp, 0o600); // enthält den privaten VAPID-Schlüssel
     fs.renameSync(tmp, file);
     pruneBackups(opts.backupDir, opts.keep);
     return file;

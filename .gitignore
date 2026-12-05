@@ -1,7 +1,7 @@
 node_modules/
 dist/
-data/
-backups/
+/data/
+/backups/
 .env
 *.log
 test-results/

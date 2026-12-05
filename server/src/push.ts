@@ -46,14 +46,17 @@ export type PushSender = (
   payload: string,
 ) => Promise<{ statusCode: number }>;
 
+export function pushOptions(keys: VapidKeys, subject: string) {
+  return {
+    vapidDetails: { subject, publicKey: keys.publicKey, privateKey: keys.privateKey },
+    TTL: 12 * 3600,
+    urgency: "normal" as const,
+    topic: "daily",
+  };
+}
+
 export function webPushSender(keys: VapidKeys, subject: string): PushSender {
-  return (sub, payload) =>
-    webpush.sendNotification(sub, payload, {
-      vapidDetails: { subject, publicKey: keys.publicKey, privateKey: keys.privateKey },
-      TTL: 12 * 3600,
-      urgency: "normal",
-      topic: "daily",
-    });
+  return (sub, payload) => webpush.sendNotification(sub, payload, pushOptions(keys, subject));
 }
 
 export const DEFAULT_REMINDER_TIME = "08:00";
